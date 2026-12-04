@@ -1,0 +1,51 @@
+skill,category,postings,percent,total_postings
+SQL,Programming & Databases,1094,65.5,1671
+Communication,Soft Skills,1056,63.2,1671
+Reporting,BI & Visualization,868,51.9,1671
+Excel,Spreadsheets,695,41.6,1671
+Statistics,Statistics & ML,674,40.3,1671
+Python,Programming & Databases,482,28.8,1671
+Tableau,BI & Visualization,478,28.6,1671
+Attention to Detail,Soft Skills,438,26.2,1671
+Data Visualization,BI & Visualization,430,25.7,1671
+Stakeholder Management,Soft Skills,428,25.6,1671
+Dashboards,BI & Visualization,420,25.1,1671
+Problem Solving,Soft Skills,337,20.2,1671
+R,Programming & Databases,318,19.0,1671
+SAS,Programming & Databases,265,15.9,1671
+ETL,Data Engineering & Cloud,262,15.7,1671
+Business Intelligence,BI & Visualization,251,15.0,1671
+Data Warehousing,Data Engineering & Cloud,221,13.2,1671
+Power BI,BI & Visualization,196,11.7,1671
+Data Modeling,Data Engineering & Cloud,154,9.2,1671
+Forecasting,Statistics & ML,149,8.9,1671
+Agile,Tools & Practices,138,8.3,1671
+KPIs,BI & Visualization,139,8.3,1671
+Machine Learning,Statistics & ML,133,8.0,1671
+Predictive Modeling,Statistics & ML,131,7.8,1671
+SPSS,Statistics & ML,131,7.8,1671
+VBA,Programming & Databases,112,6.7,1671
+AWS,Data Engineering & Cloud,103,6.2,1671
+Hadoop,Data Engineering & Cloud,99,5.9,1671
+Looker,BI & Visualization,93,5.6,1671
+Data Cleaning,Statistics & ML,77,4.6,1671
+A/B Testing,Statistics & ML,69,4.1,1671
+Spark,Data Engineering & Cloud,61,3.7,1671
+Qlik,BI & Visualization,52,3.1,1671
+Google Analytics,Tools & Practices,51,3.1,1671
+Git,Tools & Practices,48,2.9,1671
+Jira,Tools & Practices,46,2.8,1671
+Redshift,Data Engineering & Cloud,45,2.7,1671
+Azure,Data Engineering & Cloud,43,2.6,1671
+Pandas,Statistics & ML,35,2.1,1671
+Snowflake,Data Engineering & Cloud,33,2.0,1671
+Storytelling,Soft Skills,31,1.9,1671
+Alteryx,Tools & Practices,29,1.7,1671
+BigQuery,Data Engineering & Cloud,27,1.6,1671
+NoSQL,Programming & Databases,24,1.4,1671
+NumPy,Statistics & ML,19,1.1,1671
+GCP,Data Engineering & Cloud,18,1.1,1671
+Google Sheets,Spreadsheets,12,0.7,1671
+Airflow,Data Engineering & Cloud,12,0.7,1671
+Databricks,Data Engineering & Cloud,7,0.4,1671
+Scikit-learn,Statistics & ML,6,0.4,1671
