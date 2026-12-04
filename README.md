@@ -93,12 +93,12 @@ py -m streamlit run app.py
 Data Analyst Jobs (Kaggle, scraped from Glassdoor).
 
 ## Author
-**Karthikraja K**, aspiring Data Analyst based in Chennai, India
+**Karthikraja K**
 - GitHub: [K-KARTHIKRAJA](https://github.com/K-KARTHIKRAJA)
 - LinkedIn: (https://linkedin.com/in/karthikraja-k-data-analyst)
 
 ## Challenge progress
-- Day 1: AI Spam Message Detector
+- Day 1: [AI Spam Message Detector](https://github.com/K-KARTHIKRAJA/AI-Spam-Message-Detector)
 - Day 2: [Expense Tracker](https://expense-tracker-7.streamlit.app/)
 - Day 3: [Telco Churn Analysis](https://github.com/K-KARTHIKRAJA/telco-churn-analysis)
 - Day 4: Skill-Gap Analyzer (this project)
