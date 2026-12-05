@@ -1,4 +1,4 @@
-"""Data Analyst Skill-Gap Analyzer: Streamlit app."""
+"""Data Analyst Skill-Gap Analyzer, v2: Streamlit app."""
 
 from pathlib import Path
 
@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from learning import hint_for, search_link
 from skills import find_skills
 
 st.set_page_config(page_title="Data Analyst Skill-Gap Analyzer", page_icon="🎯", layout="wide")
@@ -15,7 +16,10 @@ RED = "#EB5757"
 HAVE = "You have it"
 MISSING = "Missing"
 
-# Flat look with Lato font (same style as Day 2)
+# Broad words that often appear in generic job-posting text, not as real requirements.
+BROAD_CATEGORY = "Soft Skills"
+BROAD_SKILLS = {"Reporting"}
+
 st.markdown(
     """
     <style>
@@ -46,8 +50,18 @@ all_skills = demand["skill"].tolist()  # already sorted by demand
 st.sidebar.header("Your profile")
 default_skills = [s for s in ["Python", "Pandas", "Excel"] if s in all_skills]
 my_skills = st.sidebar.multiselect("Skills you already have", all_skills, default=default_skills)
-top_n = st.sidebar.slider("Compare against the top N in-demand skills", 10, 30, 20)
+top_n = st.sidebar.slider("Compare against the top N in-demand skills", 5, 30, 15)
+technical_only = st.sidebar.checkbox(
+    "Technical skills only",
+    value=True,
+    help="Hides soft skills and the broad word 'Reporting', which are likely over-counted by keyword matching.",
+)
 st.sidebar.caption(f"Demand data comes from {total_postings:,} Data Analyst job postings.")
+
+if technical_only:
+    pool = demand[(demand["category"] != BROAD_CATEGORY) & (~demand["skill"].isin(BROAD_SKILLS))]
+else:
+    pool = demand
 
 # ---------- HEADER ----------
 st.title("🎯 Data Analyst Skill-Gap Analyzer")
@@ -58,7 +72,7 @@ st.write(
 
 
 def show_gap(target, have, weighted, key):
-    """Show score, chart and missing skills for a list of target skills."""
+    """Show score, chart, missing skills, learning plan and a CSV download."""
     target = target.copy()
     target["Status"] = target["skill"].apply(lambda s: HAVE if s in have else MISSING)
     have_mask = target["Status"] == HAVE
@@ -91,14 +105,27 @@ def show_gap(target, have, weighted, key):
     missing = target[~have_mask].sort_values("percent", ascending=False)
     if missing.empty:
         st.success("You cover every skill on this list. Time to apply!")
-    else:
-        st.info("Learn next: **" + ", ".join(missing["skill"].head(3)) + "**")
-        st.dataframe(
-            missing[["skill", "category", "percent"]].rename(
-                columns={"skill": "Skill", "category": "Category", "percent": "% of postings"}
-            ),
-            hide_index=True,
+        return
+
+    st.subheader("Your learning plan")
+    for row in missing.head(3).itertuples():
+        st.markdown(
+            f"**{row.skill}** ({row.percent}% of postings)  \n"
+            f"{hint_for(row.skill, row.category)}  \n"
+            f"[Find a tutorial]({search_link(row.skill)})"
         )
+
+    report = missing[["skill", "category", "percent"]].rename(
+        columns={"skill": "Skill", "category": "Category", "percent": "% of postings"}
+    )
+    st.dataframe(report, hide_index=True)
+    st.download_button(
+        "Download my gap report (CSV)",
+        report.to_csv(index=False).encode("utf-8"),
+        file_name="skill_gap_report.csv",
+        mime="text/csv",
+        key=f"download_{key}",
+    )
 
 
 tab1, tab2 = st.tabs(["Market demand", "Match a job description"])
@@ -106,22 +133,25 @@ tab1, tab2 = st.tabs(["Market demand", "Match a job description"])
 with tab1:
     st.subheader(f"Your match against the top {top_n} skills")
     st.caption("The score is weighted: common skills count more than rare ones.")
-    show_gap(demand.head(top_n), set(my_skills), weighted=True, key="market")
+    show_gap(pool.head(top_n), set(my_skills), weighted=True, key="market")
 
 with tab2:
     st.subheader("Paste a job description")
     jd = st.text_area("Job description", height=220, placeholder="Paste a job description here...")
     if jd.strip():
         required = find_skills(jd)
-        if not required:
+        target = demand[demand["skill"].isin(required)]
+        if technical_only:
+            target = target[target["skill"].isin(pool["skill"])]
+        if target.empty:
             st.warning("No known skills were found in this text.")
         else:
-            st.caption(f"Found {len(required)} skills in this job description.")
-            show_gap(demand[demand["skill"].isin(required)], set(my_skills), weighted=False, key="jd")
+            st.caption(f"Found {len(target)} skills in this job description.")
+            show_gap(target, set(my_skills), weighted=False, key="jd")
     else:
         st.write("Paste a job description above to see how well you match it.")
 
 st.caption(
     "Skills are found by keyword matching, so a few mentions may be over- or under-counted. "
-    "Treat the scores as a guide, not a verdict."
+    "A mention is not always a requirement. Treat the scores as a guide, not a verdict."
 )

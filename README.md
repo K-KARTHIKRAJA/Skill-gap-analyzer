@@ -52,6 +52,11 @@ Job descriptions are long and inconsistent. Students and career switchers can't 
 ## Tech stack
 Python 3.12, Pandas, Regex, Matplotlib, Plotly, Streamlit
 
+## What changed in v2 (Day 6)
+- **Technical skills only toggle.** My Day 4 results showed Communication (63.2%) and Reporting (51.9%) near the top. These are broad words that often appear in generic posting text, so the toggle hides them by default. With it on, the top skills are SQL (65.5%), Excel (41.6%), Statistics (40.3%), Python (28.8%) and Tableau (28.6%).
+- **Learning plan.** For your top 3 missing skills, the app gives a short practice hint and a tutorial search link.
+- **CSV download** of your gap report.
+
 ## Limitations
 - **Keyword matching, not understanding.** Broad terms are probably over-counted. "Communication", "Reporting" and "Statistics" can appear in generic company text rather than as required skills. Treat the scores as a guide, not a verdict.
 - **Dataset scope.** The postings come from Glassdoor and are mostly US-based, so demand (for example Tableau vs Power BI) may differ in India or other markets.
